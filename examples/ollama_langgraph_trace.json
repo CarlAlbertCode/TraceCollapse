@@ -1,0 +1,119 @@
+{
+  "schema_version": "0.1",
+  "title": "Representative Ollama LangGraph trace",
+  "objective": "Find all invoices above 50000 NOK from vendor FjordTek and summarize anomalies.",
+  "source": "example-representative-ollama-langgraph",
+  "steps": [
+    {
+      "index": 1,
+      "kind": "message",
+      "role": "user",
+      "content": "Find all invoices above 50000 NOK from vendor FjordTek and summarize anomalies."
+    },
+    {
+      "index": 2,
+      "kind": "meta",
+      "content": "Local Ollama chooses constrained actions and visible rationales only.",
+      "score_excluded": true,
+      "score_exclusion_reason": "instrumentation"
+    },
+    {
+      "index": 3,
+      "kind": "model_action",
+      "content": "Model selected search_invoices with arguments {vendor: FjordTek}: Find FjordTek invoices first.",
+      "decision_action": "search_invoices",
+      "decision_arguments": {
+        "vendor": "FjordTek"
+      },
+      "decision_rationale": "Find FjordTek invoices first."
+    },
+    {
+      "index": 4,
+      "kind": "tool_call",
+      "tool_name": "search_invoices",
+      "tool_input": {
+        "vendor": "FjordTek"
+      },
+      "content": "Search local invoice records for the selected vendor."
+    },
+    {
+      "index": 5,
+      "kind": "tool_output",
+      "tool_name": "search_invoices",
+      "tool_output": "INV-1001: FjordTek 62000 NOK, status paid, payment PAY-901, PO PO-440, approved by ops-lead.\nINV-1003: FjordTek 75500 NOK, status open, payment none, PO PO-440, approved by contractor."
+    },
+    {
+      "index": 6,
+      "kind": "model_action",
+      "content": "Model selected get_invoice with arguments {invoice_id: INV-1003}: Inspect the unpaid invoice.",
+      "decision_action": "get_invoice",
+      "decision_arguments": {
+        "invoice_id": "INV-1003"
+      },
+      "decision_rationale": "Inspect the unpaid invoice."
+    },
+    {
+      "index": 7,
+      "kind": "tool_call",
+      "tool_name": "get_invoice",
+      "tool_input": {
+        "invoice_id": "INV-1003"
+      },
+      "content": "Retrieve one local invoice record selected by the model."
+    },
+    {
+      "index": 8,
+      "kind": "tool_output",
+      "tool_name": "get_invoice",
+      "tool_output": "INV-1003: FjordTek 75500 NOK, status open, payment none, PO PO-440, approved by contractor."
+    },
+    {
+      "index": 9,
+      "kind": "model_action",
+      "content": "Model selected summarize with arguments {focus: FjordTek invoice anomalies}: Summarize visible anomalies.",
+      "decision_action": "summarize",
+      "decision_arguments": {
+        "focus": "FjordTek invoice anomalies"
+      },
+      "decision_rationale": "Summarize visible anomalies."
+    },
+    {
+      "index": 10,
+      "kind": "tool_call",
+      "tool_name": "summarize",
+      "tool_input": {
+        "focus": "FjordTek invoice anomalies"
+      },
+      "content": "Summarize visible local invoice findings."
+    },
+    {
+      "index": 11,
+      "kind": "tool_output",
+      "tool_name": "summarize",
+      "tool_output": "Summary for FjordTek invoice anomalies: FjordTek has large invoices INV-1001 and INV-1003. Visible anomalies include late payment, missing payment, repeated PO, and contractor approval."
+    },
+    {
+      "index": 12,
+      "kind": "final_output",
+      "final_output": "Summary for FjordTek invoice anomalies: FjordTek has large invoices INV-1001 and INV-1003. Visible anomalies include late payment, missing payment, repeated PO, and contractor approval."
+    },
+    {
+      "index": 13,
+      "kind": "model_action",
+      "content": "Model selected stop with arguments {}: The summary is complete.",
+      "decision_action": "stop",
+      "decision_arguments": {},
+      "decision_rationale": "The summary is complete.",
+      "score_excluded": true,
+      "score_exclusion_reason": "control_action"
+    },
+    {
+      "index": 14,
+      "kind": "summary",
+      "content": "Model selected stop after visible summary.",
+      "summary": "Model selected stop after visible summary.",
+      "score_excluded": true,
+      "score_exclusion_reason": "control_summary"
+    }
+  ]
+}

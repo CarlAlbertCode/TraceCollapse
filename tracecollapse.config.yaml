@@ -1,0 +1,11 @@
+embedding_model: sentence-transformers/all-MiniLM-L6-v2
+collapse_threshold: 0.55
+min_collapse_steps: 3
+exclude_meta_steps: true
+
+collapse_score_weights:
+  semantic_drift: 0.65
+  retry_loop_score: 0.15
+  topic_shift_score: 0.10
+  progress_stall_score: 0.05
+  degradation_velocity: 0.05

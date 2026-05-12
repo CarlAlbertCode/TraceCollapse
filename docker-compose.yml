@@ -1,0 +1,29 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    working_dir: /app/backend
+    volumes:
+      - tracecollapse-data:/data
+    environment:
+      DATABASE_URL: sqlite:////data/tracecollapse.db
+      EMBEDDING_MODEL: sentence-transformers/all-MiniLM-L6-v2
+      BACKEND_CORS_ORIGINS: http://localhost:${FRONTEND_PORT:-5173},http://127.0.0.1:${FRONTEND_PORT:-5173}
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    working_dir: /app/frontend
+    environment:
+      VITE_API_URL: http://127.0.0.1:${BACKEND_PORT:-8000}
+    ports:
+      - "${FRONTEND_PORT:-5173}:5173"
+    depends_on:
+      - backend
+
+volumes:
+  tracecollapse-data:

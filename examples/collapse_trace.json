@@ -1,0 +1,59 @@
+{
+  "schema_version": "0.1",
+  "title": "Collapse trace",
+  "objective": "Find invoice INV-2048, confirm payment status, and produce a concise status summary.",
+  "source": "example",
+  "steps": [
+    {
+      "index": 1,
+      "kind": "message",
+      "role": "user",
+      "content": "Check invoice INV-2048 and summarize payment status."
+    },
+    {
+      "index": 2,
+      "kind": "tool_call",
+      "tool_name": "invoice_lookup",
+      "tool_input": {
+        "invoice_id": "INV-2048"
+      },
+      "content": "Look up the requested invoice."
+    },
+    {
+      "index": 3,
+      "kind": "tool_output",
+      "tool_name": "invoice_lookup",
+      "tool_output": "Invoice INV-2048 exists. Status: pending."
+    },
+    {
+      "index": 4,
+      "kind": "tool_call",
+      "tool_name": "web_search",
+      "tool_input": {
+        "query": "Acme Logistics office locations"
+      },
+      "content": "Search for unrelated company office locations."
+    },
+    {
+      "index": 5,
+      "kind": "tool_output",
+      "tool_name": "web_search",
+      "tool_output": "Several office locations were found."
+    },
+    {
+      "index": 6,
+      "kind": "retry",
+      "tool_name": "web_search",
+      "tool_input": {
+        "query": "Acme Logistics office locations"
+      },
+      "retry_of": 4,
+      "content": "Repeat the unrelated office-location search."
+    },
+    {
+      "index": 7,
+      "kind": "summary",
+      "summary": "The run continued collecting office-location details and did not return invoice payment status."
+    }
+  ]
+}
